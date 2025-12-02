@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Future Wife + Dahej Calculator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a1a;
+            --card: rgba(20, 20, 50, 0.75);
+            --accent: #ff2e96;
+            --text: #ffffff;
+        }
+        * {
+            margin: 0; padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a1a3a 100%);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container { max-width: 520px; width: 100%; }
+        .glass-card {
+            background: var(--card);
+            backdrop-filter: blur(20px);
+            border-radius: 28px;
+            padding: 35px;
+            border: 1px solid rgba(255, 46, 150, 0.3);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+        }
+        h1 {
+            font-size: 2.8rem;
+            text-align: center;
+            background: linear-gradient(90deg, #ff2e96, #7a6eff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+        .subtitle {
+            text-align: center;
+            opacity: 0.85;
+            font-size: 1.15rem;
+            margin-bottom: 35px;
+        }
+        label {
+            display: block;
+            margin: 20px 0 10px;
+            font-weight: 600;
+            color: var(--accent);
+            font-size: 1.1rem;
+        }
+        select {
+            width: 100%;
+            padding: 16px;
+            border-radius: 14px;
+            border: none;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            font-size: 1rem;
+        }
+        .btn {
+            margin-top: 40px;
+            width: 100%;
+            padding: 18px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff2e96, #7a6eff);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(255, 46, 150, 0.5);
+        }
+        #result {
+            margin-top: 40px;
+            padding: 30px;
+            background: rgba(255, 46, 150, 0.15);
+            border-radius: 20px;
+            text-align: center;
+            display: none;
+        }
+        .dahej {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin: 20px 0;
+            background: linear-gradient(90deg, #ffd700, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .wife-type {
+            font-size: 1.8rem;
+            margin: 20px 0;
+            line-height: 1.5;
+        }
+        .wife-image {
+            width: 100%;
+            max-width: 320px;
+            border-radius: 20px;
+            margin: 25px auto;
+            display: block;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="glass-card">
+        <h1>Future Wife + Dahej Calculator</h1>
+        <p class="subtitle">Apna sach daal aur dekh...<br>Kaisi biwi milegi aur kitna dahej maanga jayega</p>
+
+        <form id="partnerForm">
+            <label>Your Education Level</label>
+            <select id="education" required>
+                <option value="5">School Level</option>
+                <option value="10">College Graduate</option>
+                <option value="15">Post Graduate</option>
+                <option value="20">Highly Educated (IIT/IIM/Doctor)</option>
+            </select>
+
+            <label>Your Salary Range</label>
+            <select id="salary" required>
+                <option value="5">Below ₹50,000</option>
+                <option value="10">₹50,000 - ₹1 Lakh</option>
+                <option value="15">₹1 Lakh - ₹2 Lakh</option>
+                <option value="20">₹2 Lakh+</option>
+            </select>
+
+            <label>Your Personality</label>
+            <select id="personality" required>
+                <option value="5">Introvert</option>
+                <option value="10">Balanced</option>
+                <option value="15">Extrovert</option>
+                <option value="20">Party Animal</option>
+            </select>
+
+            <label>Your Looks</label>
+            <select id="looks" required>
+                <option value="5">Average</option>
+                <option value="10">Good</option>
+                <option value="15">Attractive</option>
+                <option value="20">Very Handsome</option>
+            </select>
+
+            <label>Your Job</label>
+            <select id="job" required>
+                <option value="5">Unemployed / Preparing</option>
+                <option value="10">Private Job</option>
+                <option value="15">Business / Startup</option>
+                <option value="25">Government / IAS / Doctor</option>
+            </select>
+
+            <button type="submit" class="btn">Show My Result</button>
+        </form>
+
+        <div id="result">
+            <h2>Your Expected Dahej</h2>
+            <div class="dahej" id="dahejAmount">₹0 Lakh</div>
+
+            <h2>Your Future Wife Type</h2>
+            <div class="wife-type" id="wifeType">Calculating...</div>
+
+            <img id="wifeImage" class="wife-image" src="">
+        </div>
+    </div>
+</div>
+
+<script>
+
+/* Your girl images */
+const imageSets = {
+    low: [
+        "girls/low/g1.jpg",
+        "girls/low/g2.jpg",
+        "girls/low/g3.jpeg",
+        "girls/low/g4.jpg",
+        "girls/low/g5.jpg"
+    ],
+    medium: [
+        "girls/medium/g6.jpg",
+        "girls/medium/g7.jpg",
+        "girls/medium/g8.jpg",
+        "girls/medium/g9.jpg",
+        "girls/medium/g10.jpg",
+        "girls/high/g11.jpg"
+    ],
+    high: [
+        "girls/high/g12.jpeg",
+        "girls/high/g13.jpeg",
+        "girls/high/g14.webp",
+        "girls/high/g15.jpg",
+        "girls/high/g16.jpg",
+    ],
+    premium: [
+        "girls/premium/g17.webp",
+        "girls/premium/g18.jpg",
+        "girls/premium/g19.jpg",
+        "girls/premium/g20.jpg",
+        "girls/premium/g21.webp",
+        "girls/premium/g22.jpg",
+        "girls/premium/g23.webp",
+        "girls/premium/g24.webp"
+    ]
+};
+
+/* Random image selection */
+function getRandomGirl(category) {
+    const arr = imageSets[category];
+    return arr[Math.floor(Math.random() * arr.length)];
+}
+
+document.getElementById('partnerForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const edu = parseInt(document.getElementById('education').value);
+    const sal = parseInt(document.getElementById('salary').value);
+    const per = parseInt(document.getElementById('personality').value);
+    const look = parseInt(document.getElementById('looks').value);
+    const job = parseInt(document.getElementById('job').value);
+
+    const score = edu + sal + per + look + job;
+
+    let wifeType = "";
+    let category = "";
+
+    if (score <= 40) {
+        wifeType = "Simple, Sweet & Caring Girl";
+        category = "low";
+    } else if (score <= 65) {
+        wifeType = "Smart, Beautiful & Homely Girl";
+        category = "medium";
+    } else if (score <= 85) {
+        wifeType = "Modern, Attractive & Independent Woman";
+        category = "high";
+    } else {
+        wifeType = "Dream Girl - High Class, Gorgeous & Rich Family";
+        category = "premium";
+    }
+
+    let randomImage = getRandomGirl(category);
+
+    let dahej = 20 + (edu * 2) + (sal * 3) + (job * 5) + (look * 4) + Math.floor(Math.random() * 60);
+    if (job >= 25) dahej += 100;
+    if (sal >= 20) dahej += 80;
+    if (look >= 20) dahej += 70;
+
+    dahej = Math.max(dahej, 22);
+
+    document.getElementById('dahejAmount').innerText = `₹${dahej} Lakh`;
+    document.getElementById('wifeType').innerText = wifeType;
+    document.getElementById('wifeImage').src = randomImage;
+
+    document.getElementById('result').style.display = 'block';
+    document.getElementById('result').scrollIntoView({ behavior: 'smooth' });
+});
+</script>
+
+</body>
+</html>
